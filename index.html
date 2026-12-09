@@ -31,8 +31,32 @@
       border-radius: 16px;
       max-width: 600px;
       width: 100%;
-      padding: 32px;
+      overflow: hidden;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      background: linear-gradient(to bottom, rgba(26, 29, 46, 0.2), var(--card)),
+                  url('banner.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px;
+    }
+    .game-logo {
+      max-width: 280px;
+      width: 80%;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
+    }
+    .content {
+      padding: 16px 32px 32px;
+    }
+    .header-meta {
+      text-align: center;
+      margin-bottom: 24px;
     }
     .badge {
       display: inline-block;
@@ -44,17 +68,26 @@
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     h1 {
-      font-size: 1.8rem;
+      font-size: 1.5rem;
       margin-bottom: 8px;
       line-height: 1.2;
     }
     .subtitle {
       color: var(--muted);
-      margin-bottom: 24px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .steam-icon {
+      width: 16px;
+      height: 16px;
+      fill: var(--text);
     }
     ul {
       list-style: none;
@@ -83,20 +116,34 @@
 </head>
 <body>
   <main class="container">
-    <span class="badge">🎄 Especial de Navidad</span>
-    <h1>Sorteo: Hollow Knight: Silksong</h1>
-    <p class="subtitle">Edición Digital para Steam • Lee atentamente las condiciones antes de participar.</p>
-    
-    <ul>
-      <li><strong>Cómo participar:</strong> Seguir el canal + canjear la recompensa de <strong>1,500 puntos del canal</strong> para obtener <strong>1 boleto</strong>.</li>
-      <li><strong>Boleto extra:</strong> Los suscriptores del canal (activos, nuevos o subs regaladas) reciben <strong>2 boletos adicionales</strong> automáticamente.</li>
-      <li><strong>Región:</strong> Válido únicamente para cuentas de Steam de la región <strong>LATAM</strong> (por restricciones de envío de regalos).</li>
-      <li><strong>Cuenta habilitada:</strong> El ganador debe tener una cuenta de Steam sin limitaciones (haber gastado al menos <strong>$5 USD</strong>) para poder agregarse como amigos y recibir el regalo.</li>
-      <li><strong>Dinámica en vivo:</strong> El sorteo se realizará <strong>en vivo</strong>. El ganador deberá estar presente en el chat para reclamar el premio (de lo contrario, se volverá a sortear).</li>
-      <li><strong>Premio alternativo:</strong> Si por políticas o diferencias de precio regional de Steam no es posible enviar el juego, se elegirá otro título de un valor equivalente.</li>
-    </ul>
+    <!-- Banner de fondo + Logo del juego -->
+    <div class="hero">
+      <img src="logo.png" alt="Hollow Knight: Silksong" class="game-logo">
+    </div>
 
-    <p class="footer">¡Mucha suerte a todos en el directo!</p>
+    <div class="content">
+      <div class="header-meta">
+        <span class="badge">🎄 Especial de Navidad</span>
+        <h1>Sorteo Oficial</h1>
+        <p class="subtitle">
+          <svg class="steam-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/>
+          </svg>
+          Edición Digital para Steam • Lee las condiciones antes de participar
+        </p>
+      </div>
+      
+      <ul>
+        <li><strong>Cómo participar:</strong> Seguir el canal + canjear la recompensa de <strong>1,500 puntos del canal</strong> para obtener <strong>1 boleto</strong>.</li>
+        <li><strong>Boleto extra:</strong> Los suscriptores del canal (activos, nuevos o subs regaladas) reciben <strong>2 boletos adicionales</strong> automáticamente.</li>
+        <li><strong>Región:</strong> Válido únicamente para cuentas de Steam de la región <strong>LATAM</strong> (por restricciones de envío de regalos).</li>
+        <li><strong>Cuenta habilitada:</strong> El ganador debe tener una cuenta de Steam sin limitaciones (haber gastado al menos <strong>$5 USD</strong>) para poder agregarse como amigos y recibir el regalo.</li>
+        <li><strong>Dinámica en vivo:</strong> El sorteo se realizará <strong>en vivo</strong>. El ganador deberá estar presente en el chat para reclamar el premio (de lo contrario, se volverá a sortear).</li>
+        <li><strong>Premio alternativo:</strong> Si por políticas o diferencias de precio regional de Steam no es posible enviar el juego, se elegirá otro título de un valor equivalente.</li>
+      </ul>
+
+      <p class="footer">¡Mucha suerte a todos en el directo!</p>
+    </div>
   </main>
 </body>
 </html>
